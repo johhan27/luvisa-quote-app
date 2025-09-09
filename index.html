@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Updated jsPDF CDN (latest 3.0.2) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.2/jspdf.umd.min.js"></script>
+    <!-- Updated jsPDF AutoTable CDN (latest 5.0.2) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Quote Generator - Luvisa Chocolatier</h1>
+        
+        <!-- Recipient -->
+        <label for="recipient">Recipient (e.g., SEÑORES: CLÍNICA SAN PABLO HUARAZ):</label>
+        <input type="text" id="recipient" placeholder="Enter recipient name">
+        
+        <!-- Quote Number -->
+        <label for="quoteNumber">Cotización N° (e.g., COT-LUVISA001):</label>
+        <input type="text" id="quoteNumber" placeholder="Enter quote number">
+        
+        <!-- Current Date Display (for verification) -->
+        <p><small>Current Date: <span id="currentDate"></span> | Expires: <span id="expireDate"></span></small></p>
+        
+        <!-- Add Item Form -->
+        <h2>Add Item</h2>
+        <label for="description">Description:</label>
+        <input type="text" id="description" placeholder="Product or service description">
+        
+        <label for="price">Price per Unit (S/.):</label>
+        <input type="number" id="price" placeholder="0.00" step="0.01">
+        
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" placeholder="1" min="1">
+        
+        <label for="igvIncluded">
+            <input type="checkbox" id="igvIncluded"> IGV Already Included (e.g., third-party service or otros cargos)
+        </label>
+        
+        <button onclick="addItem()">Add Item</button>
+        
+        <!-- Items Table -->
+        <h2>Items</h2>
+        <table id="itemsTable">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Description</th>
+                    <th>Price/Unit</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>IGV Included?</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        
+        <!-- Totals -->
+        <h2>Totals</h2>
+        <p>SUBTOTAL CHOCOLATES + IGV (18%): S/. <span id="chocIGV">0.00</span></p>
+        <p>Otros Cargos (sin IGV): S/. <span id="otros">0.00</span></p>
+        <p>Total General: S/. <span id="grandTotal">0.00</span></p>
+        
+        <button onclick="calculateTotals()">Calculate Totals</button>
+        <button onclick="exportToPDF()">Export to PDF</button>
+        
+        <p><small>Debug Tip: Open F12 Console to see logs when exporting.</small></p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
